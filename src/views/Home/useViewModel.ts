@@ -24,13 +24,14 @@ const maxAudioLimit = 10
 export function useViewModel() {
     const toast = useToast()
     // store里面存储的值
-    const { personConfig, globalConfig, prizeConfig } = useStore()
+    const { personConfig, globalConfig, prizeConfig, insideConfig } = useStore()
     const {
         getAllPersonList: allPersonList,
         getNotPersonList: notPersonList,
         getNotThisPrizePersonList: notThisPrizePersonList,
     } = storeToRefs(personConfig)
     const { getCurrentPrize: currentPrize } = storeToRefs(prizeConfig)
+    const { insideMap } = storeToRefs(insideConfig)
     const {
         getCardColor: cardColor,
         getPatterColor: patternColor,
@@ -526,7 +527,28 @@ export function useViewModel() {
         }
         luckyCount.value = leftover < luckyCount.value ? leftover : luckyCount.value
         // 重构抽奖函数
-        luckyTargets.value = getRandomElements(personPool.value, luckyCount.value)
+        // luckyTargets.value = getRandomElements(personPool.value, luckyCount.value)
+        const currentPrizeId = String(currentPrize.value.id)
+        const insideList = insideMap.value[currentPrizeId] || []
+        const insideWinners: IPersonConfig[] = []
+
+        insideList.forEach((id: string) => {
+            if (insideWinners.length < luckyCount.value) {
+                const person = personPool.value.find(p => String(p.id) === id)
+                if (person) {
+                    insideWinners.push(person)
+                }
+            }
+        })
+
+        const remainingCount = luckyCount.value - insideWinners.length
+        let randomWinners: IPersonConfig[] = []
+        if (remainingCount > 0) {
+            const remainingPool = personPool.value.filter(p => !insideWinners.includes(p))
+            randomWinners = getRandomElements(remainingPool, remainingCount)
+        }
+        luckyTargets.value = [...insideWinners, ...randomWinners]
+
         luckyTargets.value.forEach((item) => {
             const index = personPool.value.findIndex(person => person.id === item.id)
             if (index > -1) {

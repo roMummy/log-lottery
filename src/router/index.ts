@@ -120,6 +120,16 @@ export const configRoutes = {
                 icon: 'readme',
             },
         },
+        {
+            path: '/log-lottery/config/inside',
+            name: 'InsideConfig',
+            component: () => import('@/views/Config/Inside/index.vue'),
+            meta: {
+                title: '内定配置',
+                icon: 'setting',
+                hidden: true,
+            },
+        },
     ],
 }
 const routes = [

@@ -1,4 +1,5 @@
 import { useGlobalConfig } from './globalConfig'
+import { useInsideConfig } from './insideConfig'
 import { usePersonConfig } from './personConfig'
 import { usePrizeConfig } from './prizeConfig'
 import { useServerConfig } from './serverConfig'
@@ -11,5 +12,6 @@ export default function useStore() {
         globalConfig: useGlobalConfig(),
         system: useSystem(),
         serverConfig: useServerConfig(),
+        insideConfig: useInsideConfig(),
     }
 }

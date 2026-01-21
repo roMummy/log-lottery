@@ -28,7 +28,25 @@ function cleanMenuList(menu: any) {
 
 menuList.value = cleanMenuList(menuList.value)
 
+const clickCount = ref(0)
+
 function skip(path: string) {
+    if (path.includes('/readme')) {
+        clickCount.value++
+        if (clickCount.value >= 5) {
+            const insideItem = menuList.value.find((item: any) => item.name === 'InsideConfig')
+            if (insideItem && insideItem.meta) {
+                insideItem.meta.hidden = false
+            }
+        }
+    }
+    else if (!path.includes('/inside')) {
+        clickCount.value = 0
+        const insideItem = menuList.value.find((item: any) => item.name === 'InsideConfig')
+        if (insideItem && insideItem.meta) {
+            insideItem.meta.hidden = true
+        }
+    }
     router.push(path)
 }
 </script>
