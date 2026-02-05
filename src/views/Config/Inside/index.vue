@@ -54,7 +54,7 @@ function togglePerson(personId: string) {
 
 <template>
   <div class="h-full flex flex-col">
-    <PageHeader title="内定配置" />
+    <PageHeader title="操作配置" />
 
     <div class="flex flex-1 overflow-hidden gap-4 p-4">
       <!-- Left: Prize List -->

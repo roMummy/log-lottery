@@ -125,7 +125,7 @@ export const configRoutes = {
             name: 'InsideConfig',
             component: () => import('@/views/Config/Inside/index.vue'),
             meta: {
-                title: '内定配置',
+                title: '操作配置',
                 icon: 'setting',
                 hidden: true,
             },

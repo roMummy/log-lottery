@@ -51,7 +51,7 @@ const togglePerson = (id: number) => {
 
 <template>
   <div class="h-full flex flex-col">
-    <PageHeader title="内定设置" />
+    <PageHeader title="操作配置" />
     <div class="flex flex-1 gap-4 p-4 overflow-hidden">
       <!-- Prize List -->
       <div class="w-1/4 bg-base-200 rounded-box p-4 overflow-y-auto">
@@ -77,7 +77,7 @@ const togglePerson = (id: number) => {
       <div v-if="selectedPrizeId" class="flex-1 bg-base-200 rounded-box p-4 flex flex-col overflow-hidden">
         <div class="flex justify-between items-center mb-4">
           <h3 class="font-bold">
-            选择内定人员 (当前选中: {{ currentInsideList.length }})
+            选择操作人员 (当前选中: {{ currentInsideList.length }})
           </h3>
           <input
             v-model="searchTerm"
